@@ -41,3 +41,11 @@ example
 # generated native folders
 /ios
 /android
+
+# Google Cloud credentials
+credentials.json
+
+
+
+.env
+.env.*

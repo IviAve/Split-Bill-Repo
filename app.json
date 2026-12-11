@@ -1,42 +1,53 @@
 {
   "expo": {
-    "name": "HuntingClub",
-    "slug": "HuntingClub",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "huntingclub",
+    "name": "Раздели сметката",
+    "slug": "split-bill",
+    "version": "1.0.2",
+    "orientation": "default",
+    "icon": "./assets/images/split-bill-icon.png",
+    "scheme": "split-bill",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/split-bill-icon.png"
     },
     "android": {
+      "package": "com.splitbill.IviAve.app",
+      "versionCode": 2,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/split-bill-icon.png",
+        "backgroundColor": "#FFFFFF"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "userInterfaceStyle": "automatic"
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/split-bill-icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#E5E7EB",
+          "image": "./assets/images/split-bill-loading.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-localization",
+      "expo-image",
+      "expo-web-browser",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fb7a62ce-a7a2-426d-8162-2db4cc22fa9a"
+      }
     }
   }
 }

@@ -1,98 +1,216 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+import { useTheme } from "@/theme/useTheme";
+
+export default function WelcomeScreen() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View
+      style={[
+        styles.container,
+        
+      ]}
+    >
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* LOGO */}
+        <Text style={[styles.logo, { color: colors.primary }]}>
+          🧾
+        </Text>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        {/* SUBTITLE */}
+        <Text
+          style={[
+            styles.subtitle,
+            { color: colors.textSecondary },
+          ]}
+        >
+          {t("app.tagline")}
+        </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        {/* DESCRIPTION */}
+        <Text style={[styles.description, { color: colors.text }]}>
+          {t("welcome.description")}
+        </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        {/* SCAN BUTTON */}
+        <TouchableOpacity
+          style={[
+            styles.scanButton,
+            { backgroundColor: colors.primary },
+          ]}
+          onPress={() => router.push("/scan")}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.scanIcon}>📷</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Text style={[styles.scanText, { color: colors.white }]}>
+            {t("home.scanReceipt")}
+          </Text>
+        </TouchableOpacity>
+
+        {/* MANUAL BUTTON */}
+        <TouchableOpacity
+          style={[
+            styles.manualButton,
+            {
+              borderColor: colors.primary,
+              backgroundColor: colors.card,
+            },
+          ]}
+          onPress={() => router.push("/bill")}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.manualIcon}>✏️</Text>
+
+          <Text style={[styles.manualText, { color: colors.primary }]}>
+            {t("home.enterManually")}
+          </Text>
+        </TouchableOpacity>
+
+        {/* MY BILLS BUTTON */}
+        <TouchableOpacity
+          style={[
+            styles.historyButton,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.primary,
+            },
+          ]}
+          onPress={() => router.push("/history")}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.historyIcon}>📚</Text>
+
+          <Text
+            style={[
+              styles.historyText,
+              { color: colors.primary },
+            ]}
+          >
+            Моите сметки
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
-  safeArea: {
+
+  scrollView: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    width: "100%",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  scrollContent: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+    paddingBottom: 80,
   },
-  title: {
-    textAlign: 'center',
+
+  logo: {
+    fontSize: 64,
+    marginBottom: 10,
   },
-  code: {
-    textTransform: 'uppercase',
+
+  subtitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
+    marginTop: 8,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  description: {
+    fontSize: 16,
+    lineHeight: 24,
+    textAlign: "center",
+    marginTop: 42,
+    maxWidth: 340,
+  },
+
+  scanButton: {
+    width: "100%",
+    maxWidth: 340,
+    marginTop: 32,
+    paddingVertical: 17,
+    borderRadius: 16,
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 10,
+  },
+
+  scanIcon: {
+    fontSize: 24,
+  },
+
+  scanText: {
+    fontSize: 15,
+    fontWeight: "800",
+  },
+
+  manualButton: {
+    width: "100%",
+    maxWidth: 340,
+    marginTop: 14,
+    paddingVertical: 14,
+    borderRadius: 16,
+    borderWidth: 2,
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 8,
+  },
+
+  manualIcon: {
+    fontSize: 18,
+  },
+
+  manualText: {
+    fontSize: 15,
+    fontWeight: "800",
+  },
+
+  historyButton: {
+    width: "100%",
+    maxWidth: 340,
+    marginTop: 14,
+    paddingVertical: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 9,
+  },
+
+  historyIcon: {
+    fontSize: 19,
+  },
+
+  historyText: {
+    fontSize: 15,
+    fontWeight: "800",
   },
 });

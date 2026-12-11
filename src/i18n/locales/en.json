@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "Split the Bill",
+    "tagline": "Easy and quick"
+  },
+
+  "welcome": {
+    "description": "Scan your receipt and find out how much everyone should pay."
+  },
+
+  "home": {
+    "scanReceipt": "Scan receipt",
+    "enterManually": "Enter bill manually"
+  },
+
+  "bill": {
+    "title": "The Bill",
+    "description": "Add the items and prices from the receipt.",
+    "continue": "Continue"
+  },
+
+  
+    "people": {
+  "title": "Who is participating?",
+  "description": "Add the people who will split the bill.",
+  "continue": "Continue",
+  "missingName": "Name missing",
+  "enterName": "Enter a person's name.",
+  "alreadyExists": "Already exists",
+  "duplicateName": "This person has already been added.",
+  "noPeople": "No people added",
+  "addAtLeastOne": "Add at least one person.",
+  "namePlaceholder": "Person's name",
+  "add": "Add"
+
+  },
+
+  "split": {
+    "title": "Who ate what?",
+    "description": "Select who consumed each item.",
+    "continue": "See the result"
+  },
+
+  "result": {
+    "title": "Result",
+    "description": "Here is how much each person should pay.",
+    "done": "Done"
+  },
+
+  "settings": {
+    "title": "Settings",
+    "privacy": "Privacy Policy",
+    "privacyDescription": "Learn more about privacy and data processing."
+  },
+
+  "theme": {
+    "choose": "Choose theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+
+  "language": {
+    "choose": "Choose language",
+    "bulgarian": "Bulgarian",
+    "english": "English"
+  },
+
+  "back": "Back",
+  "close": "Close"
+}
